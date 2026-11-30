@@ -1,5 +1,4 @@
 import Footer from "app/components/footer";
-import { Navbar } from "app/components/nav";
 import Donors, { DonorsSkeleton } from "app/guac/donors";
 import Fundraiser, { FundraiserSkeleton } from "app/guac/fundraiser";
 import { baseUrl } from "app/sitemap";
@@ -9,6 +8,7 @@ import { FaEnvelope, FaFacebook, FaLinkedin, FaSms, FaWhatsapp } from "react-ico
 import DonationButton from "./donationButton";
 import MatchingWidget from "./dtdwidget";
 import GoalAmount, { GoalAmountSkeleton, GoalKidsAmount, GoalKidsAmountSkeleton } from "./goal";
+import PhotoCarousel from "./photoCarousel";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -37,23 +37,22 @@ export const metadata: Metadata = {
 export default function KesemPage() {
   return (
     <>
-      <Navbar />
+      {/* <Navbar /> */}
       <div>
         {/* Hero Section */}
         <div
-          className="relative text-white h-full flex flex-col justify-start items-start pt-16 pb-10 md:flex-row md:pt-36 md:pb-28 md:pl-10 kesem-bg"
+          className="relative flex min-h-[34rem] items-center bg-cover bg-center py-10 text-white md:min-h-[40rem]"
           style={{
             backgroundImage:
-              "linear-gradient(to right, rgba(1, 55, 75, 1) 0% , rgba(1, 55, 75, 0.7) 50%, rgba(1, 55, 75, 0.3)), url('/images/kesem-group-2025.jpeg')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
+              "linear-gradient(rgba(1, 55, 75, 0.18), rgba(1, 55, 75, 0.18)), url('/images/kesem-group-2025.jpeg')",
           }}
         >
-          <div className="relative z-10 w-full md:w-auto bg-transparent md:bg-none p-6 md:p-0 flex flex-col items-center md:items-start">
-            <h1 className="text-5xl font-bold mb-4">Support Kesem</h1>
-            <p className="text-lg mb-6 max-w-2xl">
-              Join us in supporting Kesem, a community that provides support for children through and beyond their
-              parent's cancer.
+          <div className="relative z-10 mx-5 w-full max-w-xl rounded-2xl bg-[#01374b]/90 p-6 shadow-xl md:ml-12 md:p-8">
+            <h1 className="mb-4 text-4xl font-bold leading-tight sm:text-5xl">
+              Help kids impacted by a parent&apos;s cancer thrive
+            </h1>
+            <p className="mb-6 text-lg">
+              Kesem provides free camp and year-round support for children navigating a parent&apos;s cancer.
             </p>
             <p className="text-sm mb-4">
               If you would like to donate via check or donor-advised fund, please{" "}
@@ -75,9 +74,9 @@ export default function KesemPage() {
             <div className="md:col-span-2 px-8 text-left">
               <section className="flex items-center mb-12 bg-white border border-gray-300 rounded-xl p-6">
                 <img
-                  src="/site-images/avatar.png"
+                  src="/site-images/GuacSummit.jpg"
                   alt="Kalin Patel"
-                  className="w-32 h-32 rounded-full mr-6 object-cover border-4 border-yellow-500"
+                  className="w-32 h-32 rounded-full mr-6 object-cover border-4 border-indigo-500"
                 />
                 <div>
                   <h2 className="text-4xl font-bold text-indigo-900">Kalin "Guac" Patel</h2>
@@ -85,9 +84,8 @@ export default function KesemPage() {
                     At camp, I go by "Guac". Kesem Names started as a Camp Kesem tradition to help our campers express
                     themselves and to be an added layer of escape from what's going on at home.
                   </p>
-                  <p className="text-base text-gray-700">Kesem at University of Illinois</p>
-                  <p className="text-base text-gray-700">Co-Director</p>
-                  <p className="text-base text-gray-700">
+                  <p className="text-base text-gray-700">Kesem at Illinois – Co-Director</p>
+                  {/* <p className="text-base text-gray-700">
                     <a
                       href="/"
                       target={process.env.NEXT_PUBLIC_KESEM_CONFIG_BANNER ? "_self" : "_blank"}
@@ -99,7 +97,7 @@ export default function KesemPage() {
                     <a href={`mailto:hello@kalinpatel.com`} target="_blank" className="text-indigo-900 underline">
                       Contact
                     </a>
-                  </p>
+                  </p> */}
                 </div>
               </section>
               <h2 className="text-3xl font-bold mb-6">Why I Kesem</h2>
@@ -110,7 +108,7 @@ export default function KesemPage() {
                 challenging time in their lives.
               </p>
               <p className="text-lg mb-8">
-                I’ve been connected with Kesem for nearly a decade, first as a camper, and now as a leader in the Kesem
+                I’ve been connected with Kesem for nearly a decade, first as a camper, and now as a leader at the Kesem
                 at Illinois chapter. This year, I’m serving as our Co-Director, and I feel incredibly fortunate to give
                 back to an organization that shaped me in so many ways. I know firsthand how powerful Kesem’s programs
                 are – they provided me with a place to heal, grow, and build lifelong friendships.
@@ -139,6 +137,27 @@ export default function KesemPage() {
                 Your support, in any form, helps us continue providing this life-changing experience for children and
                 families who need it the most. Thank you for helping us make magic happen!
               </p>
+              <div className="mb-12">
+                {/* <h3 className="mb-2 text-xl font-bold text-indigo-900">Kesem memories</h3> */}
+                <p className="mb-4 text-sm text-gray-600">Swipe or scroll to see more photos.</p>
+                <PhotoCarousel
+                  images={[
+                    "img1.jpeg",
+                    "img2.jpeg",
+                    "img3.jpeg",
+                    "img4.jpeg",
+                    "img5.jpeg",
+                    "img6.jpeg",
+                    "img7.jpeg",
+                    "img8.jpeg",
+                    "img9.jpeg",
+                    "img10.jpeg",
+                    "img11.jpeg",
+                    "img12.jpeg",
+                    "img13.png",
+                  ]}
+                />
+              </div>
             </div>
             <div className="flex flex-col items-center">
               <div className="bg-white shadow-lg rounded-lg p-6 max-w-md w-full text-center">
