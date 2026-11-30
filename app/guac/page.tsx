@@ -49,7 +49,7 @@ export default function KesemPage() {
         >
           <div className="relative z-10 mx-5 w-full max-w-xl rounded-2xl bg-[#01374b]/90 p-6 shadow-xl md:ml-12 md:p-8">
             <h1 className="mb-4 text-4xl font-bold leading-tight sm:text-5xl">
-              Help kids impacted by a parent&apos;s cancer thrive
+              Join me in supporting children impacted by a parent&apos;s cancer
             </h1>
             <p className="mb-6 text-lg">
               Kesem provides free camp and year-round support for children navigating a parent&apos;s cancer.
