@@ -1,4 +1,5 @@
 import { fetchClassy } from "./util";
+import { offlineDonations } from "./config";
 
 type DonorData = {
   id: string;
@@ -36,6 +37,14 @@ export default async function Donors() {
               </h3>
             </div>
           ))}
+        {offlineDonations.map((donation, index) => (
+          <div
+            key={`offline-${index}`}
+            className="px-2 py-1 md:py-2.5 bg-indigo-800 border border-indigo-400 rounded-full text-gray-100 w-full truncate"
+          >
+            <h3 className="text-base font-semibold truncate">{donation.name}</h3>
+          </div>
+        ))}
         {/* add a chip at the end for number of anonymous donors */}
         {donors.filter((donor) => donor.member_name === null).length > 0 && (
           <div className="px-2 py-1 md:py-2.5 bg-indigo-800 border border-indigo-400 rounded-full text-gray-100 w-full h-min truncate">
